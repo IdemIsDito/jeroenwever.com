@@ -42,12 +42,17 @@ Colors and typography are tokens in `src/styles/tokens.css`.
 Every push runs CI (`.github/workflows/ci.yml`). Green builds deploy to Cloudflare
 Pages: `main` → production (jeroenwever.com), other branches → preview URLs.
 
+The site is moving to Workers static assets. Until the domain cutover, Pages keeps
+serving jeroenwever.com and CI also deploys `main` to the `jeroenwever-com` Worker
+(`wrangler.jsonc`) on its workers.dev address.
+
 One-time Cloudflare setup:
 
 1. `bunx wrangler login`
 2. `bunx wrangler pages project create jeroenwever-com --production-branch main`
-3. In the GitHub repo settings, add secrets `CLOUDFLARE_API_TOKEN`
-   (API token with the "Cloudflare Pages — Edit" permission) and `CLOUDFLARE_ACCOUNT_ID`.
+3. In the GitHub repo settings, add secrets `CLOUDFLARE_API_TOKEN` and
+   `CLOUDFLARE_ACCOUNT_ID`. The token needs the "Cloudflare Pages — Edit" and
+   "Workers Scripts — Edit" permissions.
 4. In the Cloudflare dashboard → Pages → jeroenwever-com → Custom domains,
    add `jeroenwever.com` and `www.jeroenwever.com` (www set to redirect).
 
