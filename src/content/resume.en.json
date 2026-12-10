@@ -46,10 +46,10 @@
       "end": "2026-08",
       "summary": "Three engagements on TOTO's gambling platforms: a brand integration into the legacy casino, a ground-up rebuild of [the casino](https://casino.toto.nl), and the new [TOTO Sport](https://sport.toto.nl) sportsbook. All real-time, all under strict gambling regulation, peaking at 100,000 active users a night.",
       "highlights": [
-        "Built the Node layer for casino and sportsbook: the SSR server, the BFF that passes calls on to the .NET backend, and middleware for A/B-test assignment, the closed and open beta with an IP-based bypass, and device detection. Ran Node clustered and built insight into the cluster's metrics",
+        "Built the Node layer for casino and sportsbook: the BFF that passes calls on to the .NET backend and middleware for device detection. The sportsbook added middleware for A/B-test assignment and for the closed and open beta, with an IP-based bypass. Ran Node clustered and built insight into the cluster's metrics",
         "Owned the initial SSR implementation for both casino and sportsbook. Researched the hard parts (memory leaks and state leaking across requests) and coached the team on preventing both",
-        "Wrote REST endpoints in C# in the .NET backend and built the Node and Vue layer that talks to it, so knows both sides of the line between C# and TypeScript",
-        "Built the front-end of an event-driven platform: our team's backend engineer processed the Kafka feed into caches and WebSocket updates, and I handled all of those updates in the front-end",
+        "Wrote REST endpoints in C# in the .NET backend, so knows both sides of the line between C# and TypeScript",
+        "Built the front-end of an event-driven platform: a teammate processed the Kafka feed into caches and WebSocket updates, and I handled all of those updates in the front-end",
         "Troubleshot the sportsbook in Kubernetes with kubectl, mostly by digging through pod logs. Tuned autoscaling for the evening peaks and sparred on the manifests",
         "Wrote the GitHub Actions workflows for tests, lint, Prettier and Stylelint, and adjusted the deploy pipelines in Azure DevOps",
         "Wrote unit, component and end-to-end tests with Vitest and Playwright, plus xUnit tests for the C# backend",
@@ -124,7 +124,7 @@
         "Stepped into the front-end-lead gap from day one. The sitting lead announced his departure the day I started, so in practice I took on the estimations and the back-and-forth with PMs and traffic",
         "Defined the common front-end stack and coding standards used across projects and teams",
         "Gave a trainee his first production project, trainbooking.com, with direct client contact included, and guided him through it",
-        "Encouraged an engineer to take campaign sites to React, then guided him in building our reusable campaign tooling. In effect our own meta-framework, before Next.js existed",
+        "Encouraged an engineer to take campaign sites to React, then guided him in building our reusable campaign tooling. In effect our own meta-framework, around the time Next.js and Nuxt first came out",
         "Delivered under hard campaign deadlines, including a multilingual Audi site live within four weeks"
       ],
       "stack": [

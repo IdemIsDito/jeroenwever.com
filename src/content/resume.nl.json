@@ -46,10 +46,10 @@
       "end": "2026-08",
       "summary": "Drie opdrachten op de kansspelplatformen van TOTO: een merkintegratie in het legacy casino, een volledige rebuild van [het casino](https://casino.toto.nl) en het nieuwe [TOTO Sport](https://sport.toto.nl) sportsbook. Allemaal real-time producten onder strikte kansspelwetgeving, met pieken van 100.000 actieve gebruikers per avond.",
       "highlights": [
-        "Bouwde de Node-laag voor casino en sportsbook: de SSR-server, de BFF die calls doorzet naar de .NET-backend, en middleware voor A/B-test-toewijzing, de closed en open beta met een bypass op IP-adres, en device-detectie. Draaide Node geclusterd en maakte de metrics van het cluster inzichtelijk",
+        "Bouwde de Node-laag voor casino en sportsbook: de BFF die calls doorzet naar de .NET-backend en middleware voor device-detectie. Voor het sportsbook kwam daar middleware bij voor A/B-test-toewijzing en voor de closed en open beta, met een bypass op IP-adres. Draaide Node geclusterd en maakte de metrics van het cluster inzichtelijk",
         "Verantwoordelijk voor de initiële SSR-implementatie van casino én sportsbook. Onderzocht de lastige kanten (memory leaks en state die over requests heen lekt) en coachte het team in het voorkomen daarvan",
-        "Schreef REST-endpoints in C# in de .NET-backend en bouwde de Node- en Vue-laag die ertegen praat, dus kent beide kanten van de grens tussen C# en TypeScript",
-        "Bouwde de front-end van een event-driven platform: de backend-engineer in ons team verwerkte de Kafka-feed tot caches en WebSocket-updates, en ik handelde al die updates af in de front-end",
+        "Schreef REST-endpoints in C# in de .NET-backend, dus kent beide kanten van de grens tussen C# en TypeScript",
+        "Bouwde de front-end van een event-driven platform: een collega verwerkte de Kafka-feed tot caches en WebSocket-updates, en ik handelde al die updates af in de front-end",
         "Deed troubleshooting in Kubernetes voor het sportsbook met kubectl, vooral door de logs van pods door te spitten. Tunede de autoscaling voor de avondpieken en sparde mee over de manifests",
         "Schreef de GitHub Actions-workflows voor tests, lint, Prettier en Stylelint, en paste de deploy-pipelines in Azure DevOps aan",
         "Schreef unit-, component- en end-to-end-tests met Vitest en Playwright, en xUnit-tests voor de C#-backend",
@@ -124,7 +124,7 @@
         "Stapte vanaf dag één in het gat van de front-end lead. De zittende lead kondigde zijn vertrek aan op de dag dat ik begon, dus deed ik in de praktijk de estimaties en de afstemming met PM's en traffic",
         "Definieerde de gezamenlijke front-end-stack en codestandaarden voor alle projecten en teams",
         "Gaf een trainee zijn eerste productieproject, trainbooking.com, inclusief direct klantcontact, en begeleidde hem daarin",
-        "Moedigde een engineer aan om campagnesites in React te bouwen en begeleidde hem bij het maken van onze herbruikbare campagnetooling. Feitelijk ons eigen meta-framework, voordat Next.js bestond",
+        "Moedigde een engineer aan om campagnesites in React te bouwen en begeleidde hem bij het maken van onze herbruikbare campagnetooling. Feitelijk ons eigen meta-framework, in de tijd dat Next.js en Nuxt net uitkwamen",
         "Leverde onder harde campagnedeadlines, waaronder een meertalige Audi-site die binnen vier weken live stond"
       ],
       "stack": [
