@@ -1,6 +1,6 @@
 import en from './resume.en.json';
 import nl from './resume.nl.json';
-import { resumeSchema, type Resume } from './schema';
+import { type Resume, resumeSchema } from './schema';
 
 const raw = { en, nl } as const;
 

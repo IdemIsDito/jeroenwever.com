@@ -5,8 +5,9 @@
  * because the temp page lives in the repo root and points at node_modules with
  * a relative path, which file:// URLs handle.
  */
-import { chromium } from 'playwright';
+
 import { unlink } from 'node:fs/promises';
+import { chromium } from 'playwright';
 
 const OUT = new URL('../brand/', import.meta.url).pathname;
 const TMP = new URL('../.brand-render.html', import.meta.url).pathname;
@@ -84,7 +85,7 @@ try {
     await Bun.write(
       TMP,
       `<!doctype html><html><head><meta charset="utf-8">${FONTS}<style>${BASE}
-       body{width:${a.w}px;height:${a.h}px}</style></head><body>${a.html}</body></html>`
+       body{width:${a.w}px;height:${a.h}px}</style></head><body>${a.html}</body></html>`,
     );
     await page.goto(`file://${TMP}`, { waitUntil: 'networkidle' });
     await page.screenshot({ path: `${OUT}${a.name}.png` });

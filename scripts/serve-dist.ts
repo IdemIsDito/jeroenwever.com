@@ -11,7 +11,7 @@ export function serveDist() {
       let path = decodeURIComponent(new URL(req.url).pathname);
       if (path.endsWith('/')) path += 'index.html';
       let file = Bun.file(dist + path);
-      if (!(await file.exists())) file = Bun.file(dist + path + '/index.html');
+      if (!(await file.exists())) file = Bun.file(`${dist}${path}/index.html`);
       if (!(await file.exists())) return new Response('not found', { status: 404 });
       return new Response(file);
     },

@@ -28,7 +28,7 @@ export const resumeSchema = z.object({
         summary: z.string().min(1),
         highlights: z.array(z.string().min(1)).min(1),
         stack: z.array(z.string().min(1)),
-      })
+      }),
     )
     .min(1),
   skills: z
@@ -36,7 +36,7 @@ export const resumeSchema = z.object({
       z.object({
         group: z.string().min(1),
         items: z.array(z.string().min(1)).min(1),
-      })
+      }),
     )
     .min(1),
   education: z
@@ -45,7 +45,7 @@ export const resumeSchema = z.object({
         degree: z.string().min(1),
         school: z.string().min(1),
         year: z.string().min(1),
-      })
+      }),
     )
     .default([]),
   personal: z.string().min(1).optional(),
