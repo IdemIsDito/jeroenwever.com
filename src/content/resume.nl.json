@@ -46,13 +46,16 @@
       "end": "2026-08",
       "summary": "Drie opdrachten op de kansspelplatformen van TOTO: een merkintegratie in het legacy casino, een volledige rebuild van [het casino](https://casino.toto.nl) en het nieuwe [TOTO Sport](https://sport.toto.nl) sportsbook. Allemaal real-time producten onder strikte kansspelwetgeving, met pieken van 100.000 actieve gebruikers per avond.",
       "highlights": [
-        "Leverde het merk Winn-It in zes weken op in het legacy casinoplatform, waar zes maanden voor was begroot",
-        "Herbouwde het casino vanaf nul op Vue 3 en .NET en droeg het daarna over aan nieuw aangenomen interne engineers. Het team koos een custom SSR-stack boven Nuxt: geen vendor lock-in, en elke engineer leert wat een meta-framework onder de motorkap doet",
+        "Bouwde de Node-laag voor casino en sportsbook: de SSR-server, de BFF die calls doorzet naar de .NET-backend, en middleware voor A/B-test-toewijzing, de closed en open beta met een bypass op IP-adres, en device-detectie. Draaide Node geclusterd en maakte de metrics van het cluster inzichtelijk",
         "Verantwoordelijk voor de initiële SSR-implementatie van casino én sportsbook. Onderzocht de lastige kanten (memory leaks en state die over requests heen lekt) en coachte het team in het voorkomen daarvan",
-        "Kreeg, bij een proof-of-concept van drie maanden, bij de tussentijdse demo al een akkoord om dit te realiseren. Bereikte met vier engineers in een jaar de closed beta en verving zes maanden later het oude product, met pieken van 4.000 logins en 2.000 weddenschappen per minuut",
+        "Schreef REST-endpoints in C# in de .NET-backend en bouwde de Node- en Vue-laag die ertegen praat, dus kent beide kanten van de grens tussen C# en TypeScript",
         "Bouwde de front-end van een event-driven platform: de backend-engineer in ons team verwerkte de Kafka-feed tot caches en WebSocket-updates, en ik handelde al die updates af in de front-end",
         "Deed troubleshooting in Kubernetes voor het sportsbook met kubectl, vooral door de logs van pods door te spitten. Tunede de autoscaling voor de avondpieken en sparde mee over de manifests",
-        "Schreef C# in de .NET-backend en bouwde de Node- en Vue-laag die ertegen praat, dus kent beide kanten van de grens tussen C# en TypeScript",
+        "Schreef de GitHub Actions-workflows voor tests, lint, Prettier en Stylelint, en paste de deploy-pipelines in Azure DevOps aan",
+        "Schreef unit-, component- en end-to-end-tests met Vitest en Playwright, en xUnit-tests voor de C#-backend",
+        "Kreeg, bij een proof-of-concept van drie maanden, bij de tussentijdse demo al een akkoord om dit te realiseren. Bereikte met vier engineers in een jaar de closed beta en verving zes maanden later het oude product, met pieken van 4.000 logins en 2.000 weddenschappen per minuut",
+        "Herbouwde het casino vanaf nul op Vue 3 en .NET en droeg het daarna over aan nieuw aangenomen interne engineers. Het team koos een custom SSR-stack boven Nuxt: geen vendor lock-in, en elke engineer leert wat een meta-framework onder de motorkap doet",
+        "Leverde het merk Winn-It in zes weken op in het legacy casinoplatform, waar zes maanden voor was begroot",
         "Bouwde de custom Google Analytics enhanced-ecommerce-funnel voor betting, plus de custom A/B-test-opzet van het sportsbook. Een betslip is geen winkelwagen",
         "Maakte beide producten geschikt voor de iOS- en Android-webview-apps en debugde de webview-eigenaardigheden samen met de app-engineers",
         "Werkte met AI als pair programmer, binnen het AI-beleid van TOTO: de AI implementeert, ik stuur en review"
@@ -69,7 +72,12 @@
         "Azure",
         "Cloudflare",
         "GTM",
-        "Google Analytics"
+        "Google Analytics",
+        "GitHub Actions",
+        "Azure DevOps",
+        "Vitest",
+        "Playwright",
+        "xUnit"
       ]
     },
     {
@@ -79,26 +87,31 @@
       "end": "2022-06",
       "summary": "Bouwde en beheerde entertainmentproducten: video, puzzels, casual games, quizzen en podcasts. Goed voor zo'n 1,5 miljard views per jaar bij de grootste merken van DPG (AD, HLN, de Volkskrant), inclusief advertenties, paywalls en tracking, gehost op AWS volgens het \"you build it, you run it\"-principe.",
       "highlights": [
+        "Beheerde wat we bouwden op AWS: Fargate-containers met blue-green deployments, PostgreSQL op RDS, DynamoDB voor de highscores van de puzzelgames, S3 met imgix voor afbeeldingen. Ik loste productieproblemen op en debugde de containers. Caching en WAF in Akamai, monitoring en alerting",
+        "Schreef de Lambda voor onze server-side rendering van React. Onze Elixir-backend riep die aan bij proxyverzoeken van de merken en gaf JSON terug met de gerenderde markup, meta-tags en JS- en CSS-URI's, die het merk samenvoegde met zijn eigen sitetemplate",
+        "Bouwde de Lambda in onze videopipeline: een externe leverancier leverde video's aan in S3, en mijn functie voegde met een ffmpeg-layer een bumper toe voordat we ze uploadden naar een ander team voor transcodering",
+        "Verwerkte met het team de Kafka-feed van Snowplow: we telden puzzel-events per speler (item gestart, item gepauzeerd enzovoort), bouwden gebruikersprofielen van die tellingen en stuurden spelers meldingen over hun favoriete games",
+        "Bouwde REST-endpoints in Elixir met Phoenix voor het ophalen van video's, playlists, walls en de detailpagina's van series en seizoenen",
+        "Schreef unit tests in Jest en end-to-end-tests met Wallaby in Elixir",
         "Bouwde het embed-systeem van begin tot eind: het loader-script, de element-API met data-attributen en de embeds zelf in vanilla JavaScript, CSS en HTML. Vrijwel volledig van mijn hand, met het team als sparringpartner. Zag video groeien van 4 naar 20+ titels, gevolgd door puzzels, games, quizzen en podcasts",
         "Implementeerde de volledige Snowplow-analytics-integratie in de front-end: plays en playthrough, aanbevelingen op basis van gebruikersprofielen, en dagelijkse-puzzelnotificaties die wisten of je al gespeeld had",
-        "Verwerkte met het team de Kafka-feed van Snowplow: we telden puzzel-events per speler (item gestart, item gepauzeerd enzovoort), bouwden gebruikersprofielen van die tellingen en stuurden spelers meldingen over hun favoriete games",
         "Bouwde de webkant van het \"wall\"-product: een merk richt één route in met eigen header en footer, en wij renderen alles daartussen. Één lichte integratie per titel",
-        "Schreef de Lambda voor onze server-side rendering van React. Onze Elixir-backend riep die aan bij proxyverzoeken van de merken en gaf JSON terug met de gerenderde markup, meta-tags en JS- en CSS-URI's, die het merk samenvoegde met zijn eigen sitetemplate",
-        "Werkte in voortdurende afstemming met de app-teams aan webview-integratie; portte de producten later naar React, naast de React Native-apps",
-        "Beheerde wat we bouwden op AWS: Fargate-containers met blue-green deployments, PostgreSQL op RDS, DynamoDB voor de highscores van de puzzelgames, S3 met imgix voor afbeeldingen. Ik loste productieproblemen op en debugde de containers. Caching en WAF in Akamai, monitoring en alerting",
-        "Bouwde de Lambda in onze videopipeline: een externe leverancier leverde video's aan in S3, en mijn functie voegde met een ffmpeg-layer een bumper toe voordat we ze uploadden naar een ander team voor transcodering"
+        "Werkte in voortdurende afstemming met de app-teams aan webview-integratie; portte de producten later naar React, naast de React Native-apps"
       ],
       "stack": [
         "TypeScript",
         "React",
         "Node.js",
         "Elixir",
+        "Phoenix",
         "PostgreSQL",
         "Kafka",
         "AWS (Fargate, Lambda, S3, RDS, DynamoDB)",
         "Akamai",
         "Snowplow",
-        "Google IMA"
+        "Google IMA",
+        "Jest",
+        "Wallaby"
       ]
     },
     {
@@ -132,7 +145,8 @@
       "summary": "Begon full-stack in het ASP.NET- en jQuery-tijdperk, met zakelijke webapplicaties voor klanten als PostNL, ING, Rijkswaterstaat, KPN, Ziggo en de Persgroep.",
       "highlights": [
         "Claimde de front-end-rol die niemand wilde en bouwde die uit tot een UX-praktijk: gebruikerssessies, klantpresentaties en sprankelende interfaces bovenop server-gerenderde pagina's",
-        "Hield de nieuwsplatformen van de Persgroep draaiend op 35 miljoen pageviews per maand, destijds in 2010 een groot getal"
+        "Hield de nieuwsplatformen van de Persgroep draaiend op 35 miljoen pageviews per maand, destijds in 2010 een groot getal",
+        "Bouwde REST-API's voor zakelijke klanten en deed naast het .NET-werk enkele projecten in Java"
       ],
       "stack": [
         "JavaScript",
@@ -160,7 +174,8 @@
         "Analytics & experimenten (GA, GTM, Snowplow, A/B-testen)",
         "Embeds & webviews",
         "Monitoring & alerting",
-        "Toegankelijkheid (WCAG)"
+        "Toegankelijkheid (WCAG)",
+        "Testautomatisering (unit, component, end-to-end)"
       ]
     },
     {
@@ -185,7 +200,10 @@
         "Azure",
         "AWS",
         "Cloudflare (Workers, Pages, Containers, Tunnel, Access, DNS)",
-        "Akamai"
+        "Akamai",
+        "GitHub Actions",
+        "Azure DevOps",
+        "Playwright"
       ]
     },
     {

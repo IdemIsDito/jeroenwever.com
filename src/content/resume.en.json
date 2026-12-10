@@ -46,13 +46,16 @@
       "end": "2026-08",
       "summary": "Three engagements on TOTO's gambling platforms: a brand integration into the legacy casino, a ground-up rebuild of [the casino](https://casino.toto.nl), and the new [TOTO Sport](https://sport.toto.nl) sportsbook. All real-time, all under strict gambling regulation, peaking at 100,000 active users a night.",
       "highlights": [
-        "Shipped the Winn-It brand into the legacy casino platform in six weeks, against a six-month budget",
-        "Rebuilt the casino from scratch on Vue 3 and .NET, then handed it over to newly hired in-house engineers. The team chose a custom SSR stack over Nuxt: no vendor lock-in, and every engineer learns what a meta-framework does under the hood",
+        "Built the Node layer for casino and sportsbook: the SSR server, the BFF that passes calls on to the .NET backend, and middleware for A/B-test assignment, the closed and open beta with an IP-based bypass, and device detection. Ran Node clustered and built insight into the cluster's metrics",
         "Owned the initial SSR implementation for both casino and sportsbook. Researched the hard parts (memory leaks and state leaking across requests) and coached the team on preventing both",
-        "Turned a three-month sportsbook proof-of-concept into a green light at the halfway demo. With four engineers, reached closed beta in a year and replaced the legacy product six months later, handling peaks of 4,000 logins and 2,000 bets per minute",
+        "Wrote REST endpoints in C# in the .NET backend and built the Node and Vue layer that talks to it, so knows both sides of the line between C# and TypeScript",
         "Built the front-end of an event-driven platform: our team's backend engineer processed the Kafka feed into caches and WebSocket updates, and I handled all of those updates in the front-end",
         "Troubleshot the sportsbook in Kubernetes with kubectl, mostly by digging through pod logs. Tuned autoscaling for the evening peaks and sparred on the manifests",
-        "Wrote C# in the .NET backend and built the Node and Vue layer that talks to it, so knows both sides of the line between C# and TypeScript",
+        "Wrote the GitHub Actions workflows for tests, lint, Prettier and Stylelint, and adjusted the deploy pipelines in Azure DevOps",
+        "Wrote unit, component and end-to-end tests with Vitest and Playwright, plus xUnit tests for the C# backend",
+        "Turned a three-month sportsbook proof-of-concept into a green light at the halfway demo. With four engineers, reached closed beta in a year and replaced the legacy product six months later, handling peaks of 4,000 logins and 2,000 bets per minute",
+        "Rebuilt the casino from scratch on Vue 3 and .NET, then handed it over to newly hired in-house engineers. The team chose a custom SSR stack over Nuxt: no vendor lock-in, and every engineer learns what a meta-framework does under the hood",
+        "Shipped the Winn-It brand into the legacy casino platform in six weeks, against a six-month budget",
         "Built the custom Google Analytics enhanced-ecommerce funnel for betting, plus the sportsbook's custom A/B-testing setup. A betslip is not a shopping cart",
         "Made both products webview-ready for the iOS/Android apps, debugging the not-quite-a-browser quirks side by side with the app engineers",
         "Worked with AI as a pair programmer within TOTO's AI policy: the AI implements, I steer and review"
@@ -69,7 +72,12 @@
         "Azure",
         "Cloudflare",
         "GTM",
-        "Google Analytics"
+        "Google Analytics",
+        "GitHub Actions",
+        "Azure DevOps",
+        "Vitest",
+        "Playwright",
+        "xUnit"
       ]
     },
     {
@@ -79,26 +87,31 @@
       "end": "2022-06",
       "summary": "Built and ran entertainment products: video, puzzles, casual games, quizzes and podcasts. They served roughly 1.5 billion views a year across DPG's biggest brands (AD, HLN, de Volkskrant), with advertising, paywalls and tracking built in, hosted on AWS under a \"you build it, you run it\" principle.",
       "highlights": [
+        "Ran what we built on AWS: Fargate containers with blue-green deployments, PostgreSQL on RDS, DynamoDB for the puzzle games' high scores, S3 with imgix for images. I troubleshot production issues and debugged the containers. Caching and WAF in Akamai, monitoring and alerting",
+        "Wrote the Lambda that did our React server-side rendering. Our Elixir backend called it for proxy requests from the brands and returned JSON with the rendered markup, meta tags, and JS and CSS URIs, which the brand stitched into its own site template",
+        "Built the Lambda in our video pipeline: an external provider delivered videos to S3, and my function attached a bumper using an ffmpeg layer before we uploaded them to another team for transcoding",
+        "Consumed Snowplow's Kafka feed with the team: we counted puzzle events per player (item started, item paused and so on), built user profiles from the counts and notified players about their favorite games",
+        "Built REST endpoints in Elixir with Phoenix that served videos, playlists, walls and the detail pages of series and seasons",
+        "Wrote unit tests in Jest and end-to-end tests with Wallaby in Elixir",
         "Built the embed system end to end: the loader script, the data-attribute element API, and the embeds themselves in vanilla JavaScript, CSS and HTML. Nearly all of it mine, with the team as sparring partners. Carried video from 4 to 20+ titles, then puzzles, games, quizzes and podcasts",
         "Implemented the complete Snowplow analytics integration on the front-end: plays and playthrough, profile-based recommendations, and daily-puzzle notifications that knew whether you'd already played",
-        "Consumed Snowplow's Kafka feed with the team: we counted puzzle events per player (item started, item paused and so on), built user profiles from the counts and notified players about their favorite games",
         "Built the web side of the \"wall\" product: a brand sets up one route with its own header and footer, and we render everything in between. One lightweight integration per label",
-        "Wrote the Lambda that did our React server-side rendering. Our Elixir backend called it for proxy requests from the brands and returned JSON with the rendered markup, meta tags, and JS and CSS URIs, which the brand stitched into its own site template",
-        "Worked in continuous back-and-forth with the app teams on webview integration; later ported the products to React alongside the React Native apps",
-        "Ran what we built on AWS: Fargate containers with blue-green deployments, PostgreSQL on RDS, DynamoDB for the puzzle games' high scores, S3 with imgix for images. I troubleshot production issues and debugged the containers. Caching and WAF in Akamai, monitoring and alerting",
-        "Built the Lambda in our video pipeline: an external provider delivered videos to S3, and my function attached a bumper using an ffmpeg layer before we uploaded them to another team for transcoding"
+        "Worked in continuous back-and-forth with the app teams on webview integration; later ported the products to React alongside the React Native apps"
       ],
       "stack": [
         "TypeScript",
         "React",
         "Node.js",
         "Elixir",
+        "Phoenix",
         "PostgreSQL",
         "Kafka",
         "AWS (Fargate, Lambda, S3, RDS, DynamoDB)",
         "Akamai",
         "Snowplow",
-        "Google IMA"
+        "Google IMA",
+        "Jest",
+        "Wallaby"
       ]
     },
     {
@@ -132,7 +145,8 @@
       "summary": "Started full-stack in the ASP.NET and jQuery era, building business web applications for clients including PostNL, ING, Rijkswaterstaat, KPN, Ziggo and de Persgroep.",
       "highlights": [
         "Claimed the front-end spot nobody wanted and grew it into a UX practice: user sessions, client presentations, and sparkling interfaces on top of server-rendered pages",
-        "Kept de Persgroep's news platforms running at 35M pageviews a month, a big number in 2010"
+        "Kept de Persgroep's news platforms running at 35M pageviews a month, a big number in 2010",
+        "Built REST APIs for business clients and took on a few Java projects alongside the .NET work"
       ],
       "stack": [
         "JavaScript",
@@ -160,7 +174,8 @@
         "Analytics & experimentation (GA, GTM, Snowplow, A/B testing)",
         "Embeds & webviews",
         "Monitoring & alerting",
-        "Accessibility (WCAG)"
+        "Accessibility (WCAG)",
+        "Test automation (unit, component, end-to-end)"
       ]
     },
     {
@@ -185,7 +200,10 @@
         "Azure",
         "AWS",
         "Cloudflare (Workers, Pages, Containers, Tunnel, Access, DNS)",
-        "Akamai"
+        "Akamai",
+        "GitHub Actions",
+        "Azure DevOps",
+        "Playwright"
       ]
     },
     {
