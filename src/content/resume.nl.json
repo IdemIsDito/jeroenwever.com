@@ -47,8 +47,8 @@
       "summary": "Drie opdrachten op de kansspelplatformen van TOTO: een merkintegratie in het legacy casino, een volledige rebuild van [het casino](https://casino.toto.nl) en het nieuwe [TOTO Sport](https://sport.toto.nl) sportsbook. Allemaal real-time producten onder strikte kansspelwetgeving, met pieken van 100.000 actieve gebruikers per avond.",
       "highlights": [
         "Bouwde de Node-laag voor casino en sportsbook: de BFF die calls doorzet naar de .NET-backend en middleware voor device-detectie. Voor het sportsbook kwam daar middleware bij voor A/B-test-toewijzing en voor de closed en open beta, met een bypass op IP-adres. Draaide Node geclusterd en maakte de metrics van het cluster inzichtelijk",
-        "Verantwoordelijk voor de initiële SSR-implementatie van casino én sportsbook. Onderzocht de lastige kanten (memory leaks en state die over requests heen lekt) en coachte het team in het voorkomen daarvan",
         "Schreef REST-endpoints in C# in de .NET-backend, dus kent beide kanten van de grens tussen C# en TypeScript",
+        "Verantwoordelijk voor de initiële SSR-implementatie van casino én sportsbook. Onderzocht de lastige kanten (memory leaks en state die over requests heen lekt) en coachte het team in het voorkomen daarvan",
         "Bouwde de front-end van een event-driven platform: een collega verwerkte de Kafka-feed tot caches en WebSocket-updates, en ik handelde al die updates af in de front-end",
         "Deed troubleshooting in Kubernetes voor het sportsbook met kubectl, vooral door de logs van pods door te spitten. Tunede de autoscaling voor de avondpieken en sparde mee over de manifests",
         "Schreef de GitHub Actions-workflows voor tests, lint, Prettier en Stylelint, en paste de deploy-pipelines in Azure DevOps aan",

@@ -47,8 +47,8 @@
       "summary": "Three engagements on TOTO's gambling platforms: a brand integration into the legacy casino, a ground-up rebuild of [the casino](https://casino.toto.nl), and the new [TOTO Sport](https://sport.toto.nl) sportsbook. All real-time, all under strict gambling regulation, peaking at 100,000 active users a night.",
       "highlights": [
         "Built the Node layer for casino and sportsbook: the BFF that passes calls on to the .NET backend and middleware for device detection. The sportsbook added middleware for A/B-test assignment and for the closed and open beta, with an IP-based bypass. Ran Node clustered and built insight into the cluster's metrics",
-        "Owned the initial SSR implementation for both casino and sportsbook. Researched the hard parts (memory leaks and state leaking across requests) and coached the team on preventing both",
         "Wrote REST endpoints in C# in the .NET backend, so knows both sides of the line between C# and TypeScript",
+        "Owned the initial SSR implementation for both casino and sportsbook. Researched the hard parts (memory leaks and state leaking across requests) and coached the team on preventing both",
         "Built the front-end of an event-driven platform: a teammate processed the Kafka feed into caches and WebSocket updates, and I handled all of those updates in the front-end",
         "Troubleshot the sportsbook in Kubernetes with kubectl, mostly by digging through pod logs. Tuned autoscaling for the evening peaks and sparred on the manifests",
         "Wrote the GitHub Actions workflows for tests, lint, Prettier and Stylelint, and adjusted the deploy pipelines in Azure DevOps",
