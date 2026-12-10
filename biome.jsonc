@@ -6,8 +6,6 @@
     "useIgnoreFile": true
   },
   "files": {
-    // .astro is left out: legacy mode only sees the frontmatter (false "unused" reports for
-    // everything the template uses) and experimental full support reformats the templates.
     "includes": [
       "**/*.ts",
       "**/*.js",
@@ -15,6 +13,7 @@
       "**/*.json",
       "**/*.jsonc",
       "**/*.css",
+      "**/*.astro",
       "!**/dist",
       "!**/node_modules",
       "!**/.astro",
@@ -30,11 +29,26 @@
   "javascript": {
     "formatter": {
       "quoteStyle": "single",
-      "semicolons": "always"
+      "semicolons": "always",
+      "trailingCommas": "all"
+    }
+  },
+  // .astro is linted, not formatted: full support sees template usage, but its formatter
+  // would reshape templates and <style> blocks.
+  "html": {
+    "experimentalFullSupportEnabled": true,
+    "formatter": {
+      "enabled": false
     }
   },
   "linter": {
+    "enabled": true,
     "rules": {
+      "preset": "recommended",
+      "a11y": {
+        // The locale switch is a role="group" div shared with sugarrush.dev; markup stays as is.
+        "useSemanticElements": "off"
+      },
       "style": {
         // Tests and scripts assert on DOM nodes and build output that must exist;
         // a null there should throw and fail the test, which `!` does.
@@ -47,6 +61,14 @@
         // The prefers-reduced-motion block needs !important to beat every component's
         // animation and transition, which is the standard pattern for it.
         "noImportantStyles": "off"
+      }
+    }
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": "on"
       }
     }
   },
