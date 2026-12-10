@@ -1,6 +1,6 @@
-import { describe, test, expect } from 'bun:test';
-import { resumeSchema } from '../../src/content/schema';
+import { describe, expect, test } from 'bun:test';
 import { getResume } from '../../src/content';
+import { resumeSchema } from '../../src/content/schema';
 
 describe('resume content', () => {
   test('both locale files satisfy the schema', () => {

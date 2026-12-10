@@ -1,10 +1,10 @@
-import { describe, test, expect } from 'bun:test';
+import { describe, expect, test } from 'bun:test';
 import { existsSync } from 'node:fs';
 
 const dist = new URL('../../dist/', import.meta.url).pathname;
 if (!existsSync(dist)) throw new Error('dist/ missing — run `bun run build` before test:site');
 
-const en = await Bun.file(dist + 'index.html').text();
+const en = await Bun.file(`${dist}index.html`).text();
 
 describe('document head', () => {
   test('lang attribute and charset', () => {

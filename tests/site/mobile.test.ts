@@ -1,4 +1,4 @@
-import { test, expect, afterAll } from 'bun:test';
+import { afterAll, expect, test } from 'bun:test';
 import { chromium } from 'playwright';
 import { serveDist } from '../../scripts/serve-dist';
 

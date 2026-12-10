@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
-import { locales, cvFileName } from '../src/i18n';
-import { serveDist } from './serve-dist';
+import { cvFileName, locales } from '../src/i18n';
 import { generateIcons, ICON_SIZES } from './generate-icons';
+import { serveDist } from './serve-dist';
 
 const { server, origin, dist } = serveDist();
 const browser = await chromium.launch();

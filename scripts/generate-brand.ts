@@ -5,8 +5,9 @@
  * because the temp page lives in the repo root and points at node_modules with
  * a relative path, which file:// URLs handle.
  */
-import { chromium } from 'playwright';
+
 import { unlink } from 'node:fs/promises';
+import { chromium } from 'playwright';
 
 const OUT = new URL('../brand/', import.meta.url).pathname;
 const TMP = new URL('../.brand-render.html', import.meta.url).pathname;
