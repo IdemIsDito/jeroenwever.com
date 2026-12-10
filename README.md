@@ -25,6 +25,7 @@ bun run dev                        # http://localhost:4321
 ## Test
 
 ```bash
+bun run lint        # biome lint + format check (bun run format fixes)
 bun run check       # astro typecheck
 bun run test:unit   # content schema + i18n
 bun run build       # site + cv-*.pdf + og-*.png into dist/
