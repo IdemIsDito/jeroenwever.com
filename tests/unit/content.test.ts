@@ -19,13 +19,13 @@ describe('resume content', () => {
       resumeSchema.safeParse({
         ...valid,
         basics: { ...valid.basics, email: 'not-an-email' },
-      }).success
+      }).success,
     ).toBe(false);
     expect(
       resumeSchema.safeParse({
         ...valid,
         experience: [{ ...valid.experience[0], start: 'March 2022' }],
-      }).success
+      }).success,
     ).toBe(false);
   });
 

@@ -84,7 +84,7 @@ try {
     await Bun.write(
       TMP,
       `<!doctype html><html><head><meta charset="utf-8">${FONTS}<style>${BASE}
-       body{width:${a.w}px;height:${a.h}px}</style></head><body>${a.html}</body></html>`
+       body{width:${a.w}px;height:${a.h}px}</style></head><body>${a.html}</body></html>`,
     );
     await page.goto(`file://${TMP}`, { waitUntil: 'networkidle' });
     await page.screenshot({ path: `${OUT}${a.name}.png` });
