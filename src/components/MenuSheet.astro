@@ -4,8 +4,9 @@
  * itself — a single 44px Menu button at every width opens this sheet, and the
  * switch pills live here (2px border + 2px padding, concentric radii).
  */
+
+import { type Locale, localePath, locales, useTranslations } from '../i18n';
 import Wordmark from './Wordmark.astro';
-import { useTranslations, localePath, locales, type Locale } from '../i18n';
 
 interface Props {
   locale: Locale;

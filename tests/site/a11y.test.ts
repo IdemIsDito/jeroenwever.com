@@ -1,6 +1,6 @@
-import { test, expect, afterAll } from 'bun:test';
-import { chromium } from 'playwright';
+import { afterAll, expect, test } from 'bun:test';
 import AxeBuilder from '@axe-core/playwright';
+import { chromium } from 'playwright';
 import { serveDist } from '../../scripts/serve-dist';
 
 const { server, origin } = serveDist();
@@ -26,7 +26,6 @@ afterAll(async () => {
   server.stop(true);
 }, 30_000);
 
-
 /*
  * WCAG 1.4.3 exempts text that is part of a logo or brand name from the
  * contrast minimum, and the brand system states the exception outright: the
@@ -38,24 +37,24 @@ type Violation = { id: string; impact?: string | null; nodes: { html: string }[]
 function gated(violations: Violation[]) {
   return violations
     .map((v) =>
-      v.id === "color-contrast"
-        ? { ...v, nodes: v.nodes.filter((n) => !n.html.includes("data-logotype")) }
-        : v
+      v.id === 'color-contrast'
+        ? { ...v, nodes: v.nodes.filter((n) => !n.html.includes('data-logotype')) }
+        : v,
     )
     .filter((v) => v.nodes.length > 0)
     .map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.html) }));
 }
 
 // The sheet holds the only theme, language and section controls, so it has to pass too.
-for (const colorScheme of ["light", "dark"] as const) {
+for (const colorScheme of ['light', 'dark'] as const) {
   test(`the open menu sheet has zero WCAG 2.2 AA violations (${colorScheme})`, async () => {
     const context = await browser.newContext({ colorScheme });
     const page = await context.newPage();
-    await page.goto(origin + "/");
-    await page.click("[data-menu-open]");
+    await page.goto(`${origin}/`);
+    await page.click('[data-menu-open]');
 
     const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
       .analyze();
 
     expect(gated(results.violations)).toEqual([]);

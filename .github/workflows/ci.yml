@@ -44,6 +44,9 @@ jobs:
         run: bunx playwright install chromium
         timeout-minutes: 5
 
+      - name: Lint
+        run: bun run lint
+
       - name: Typecheck
         run: bun run check
 

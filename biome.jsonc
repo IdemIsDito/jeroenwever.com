@@ -1,0 +1,91 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": [
+      "**/*.ts",
+      "**/*.js",
+      "**/*.mjs",
+      "**/*.json",
+      "**/*.jsonc",
+      "**/*.css",
+      "**/*.astro",
+      "!**/dist",
+      "!**/node_modules",
+      "!**/.astro",
+      "!**/bun.lock",
+      "!**/brand"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "always",
+      "trailingCommas": "all"
+    }
+  },
+  // .astro is linted, not formatted: full support sees template usage, but its formatter
+  // would reshape templates and <style> blocks.
+  "html": {
+    "experimentalFullSupportEnabled": true,
+    "formatter": {
+      "enabled": false
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "a11y": {
+        // The locale switch is a role="group" div shared with sugarrush.dev; markup stays as is.
+        "useSemanticElements": "off"
+      },
+      "style": {
+        // Tests and scripts assert on DOM nodes and build output that must exist;
+        // a null there should throw and fail the test, which `!` does.
+        "noNonNullAssertion": "off",
+        // global.css keeps the nested `h1 a` rule inside its heading block, above the base
+        // `a` rule. Its higher specificity wins regardless of order, so this is noise.
+        "noDescendingSpecificity": "off"
+      },
+      "complexity": {
+        // The prefers-reduced-motion block needs !important to beat every component's
+        // animation and transition, which is the standard pattern for it.
+        "noImportantStyles": "off"
+      }
+    }
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "css": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  "overrides": [
+    // The resume JSON keeps its JSON.stringify(…, null, 2) shape: one array item per line.
+    {
+      "includes": ["src/content/*.json"],
+      "json": {
+        "formatter": {
+          "expand": "always"
+        }
+      }
+    }
+  ]
+}
