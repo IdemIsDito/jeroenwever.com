@@ -17,7 +17,7 @@ describe('llms.txt', () => {
 });
 
 describe('404 page', () => {
-  test('404.html exists in build output (Cloudflare Pages serves it with 404 status)', async () => {
+  test('404.html exists in build output (Workers serves it with 404 status via not_found_handling)', async () => {
     const html = await Bun.file(`${dist}404.html`).text();
     expect(html).toContain('<html lang="en"');
     expect(html).toContain('melted');

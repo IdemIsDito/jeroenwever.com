@@ -1,9 +1,16 @@
-// Assets-only Worker for the static Astro build. CI deploys it with `wrangler deploy`.
-// No routes or custom domain yet: jeroenwever.com stays on Cloudflare Pages until cutover,
-// so the Worker is served on its workers.dev URL only.
+// Workers static assets. The Worker serves jeroenwever.com as a Custom Domain; the workers.dev
+// address stays on for checks. www.jeroenwever.com is not handled here.
+// Unknown paths get dist/404.html (src/pages/404.astro) with a 404 status.
 {
   "name": "jeroenwever-com",
   "compatibility_date": "2026-12-10",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "jeroenwever.com",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
