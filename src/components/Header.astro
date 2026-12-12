@@ -9,9 +9,16 @@ interface Props {
   basics: Resume['basics'];
   /** Section ids the sheet's nav jumps to, in page order. */
   sections: { id: string; title: string }[];
+  /**
+   * A page with no locale of its own (the 404): the bar alone, as the page's
+   * banner, with no hero, no "this page in the other language" link and no
+   * language marked current.
+   */
+  localeless?: boolean;
 }
 
-const { locale, basics, sections } = Astro.props;
+const { locale, basics, sections, localeless = false } = Astro.props;
+const Bar = localeless ? 'header' : 'div';
 const t = useTranslations(locale);
 const other = altLocale(locale);
 const tOther = useTranslations(other);
@@ -30,26 +37,34 @@ const contact = [
 ] as const;
 ---
 
-<div class="topbar shell">
+<Bar class="topbar shell">
   <Wordmark lead={lead} accent={accent} href="#main" />
-  <MenuSheet locale={locale} lead={lead} accent={accent}>
-    <nav slot="nav" class="group" aria-label={t('menu.sections')}>
-      <p class="kicker">{t('menu.sections')}</p>
-      <ul>
-        {sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}
-      </ul>
-    </nav>
+  <MenuSheet locale={locale} lead={lead} accent={accent} localeless={localeless}>
+    {
+      sections.length > 0 && (
+        <nav slot="nav" class="group" aria-label={t('menu.sections')}>
+          <p class="kicker">{t('menu.sections')}</p>
+          <ul>
+            {sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}
+          </ul>
+        </nav>
+      )
+    }
     <div class="sheet-links">
       <a href={`/${cv}`} download>{t('hero.download')} <span aria-hidden="true">↓</span></a>
       {contact.map((c) => <a href={c.href}>{c.label}</a>)}
-      <a href={localePath(other)} hreflang={other} lang={other}>
-        {tOther('locale.altPage')} <span aria-hidden="true">→</span>
-      </a>
+      {
+        !localeless && (
+          <a href={localePath(other)} hreflang={other} lang={other}>
+            {tOther('locale.altPage')} <span aria-hidden="true">→</span>
+          </a>
+        )
+      }
     </div>
   </MenuSheet>
-</div>
+</Bar>
 
-<header class="hero shell">
+{!localeless && <header class="hero shell">
   <!-- Availability is a dot and a line of type in content, never a header pill. -->
   <p class="availability"><span class="status-dot" aria-hidden="true"></span>{t('availability')}</p>
 
@@ -72,7 +87,7 @@ const contact = [
       {tOther('locale.altPage')} <span aria-hidden="true">→</span>
     </a>
   </p>
-</header>
+</header>}
 
 <style>
   /* Matches sugarrush.dev: transparent, in flow, crossing the band. */

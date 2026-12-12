@@ -25,40 +25,42 @@ afterAll(async () => {
   server.stop(true);
 }, 30_000);
 
-test('theme pills apply, persist and clear overrides', async () => {
-  const page = await browser.newPage();
-  await page.goto(`${origin}/`);
+for (const path of ['/', '/404.html'] as const) {
+  test(`theme pills apply, persist and clear overrides (${path})`, async () => {
+    const page = await browser.newPage();
+    await page.goto(origin + path);
 
-  // Theme never sits in the header bar — it lives in the sheet.
-  expect(await page.locator('#theme-select').count()).toBe(0);
-  await page.click('[data-menu-open]');
+    // Theme never sits in the header bar — it lives in the sheet.
+    expect(await page.locator('#theme-select').count()).toBe(0);
+    await page.click('[data-menu-open]');
 
-  // Default: system — nothing forced, nothing stored.
-  expect(await page.isChecked('#theme-system')).toBe(true);
-  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBeUndefined();
+    // Default: system — nothing forced, nothing stored.
+    expect(await page.isChecked('#theme-system')).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBeUndefined();
 
-  // Pick dark directly — any state is reachable from any state.
-  await page.click('[data-theme-opt="dark"]');
-  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('dark');
-  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('dark');
+    // Pick dark directly — any state is reachable from any state.
+    await page.click('[data-theme-opt="dark"]');
+    expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('dark');
+    expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('dark');
 
-  // Reload: the pre-paint inline script reapplies it, and the sheet reflects it.
-  await page.reload();
-  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('dark');
-  await page.click('[data-menu-open]');
-  expect(await page.isChecked('#theme-dark')).toBe(true);
+    // Reload: the pre-paint inline script reapplies it, and the sheet reflects it.
+    await page.reload();
+    expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('dark');
+    await page.click('[data-menu-open]');
+    expect(await page.isChecked('#theme-dark')).toBe(true);
 
-  await page.click('[data-theme-opt="light"]');
-  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('light');
-  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('light');
+    await page.click('[data-theme-opt="light"]');
+    expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('light');
+    expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('light');
 
-  // Back to system → override cleared.
-  await page.click('[data-theme-opt="system"]');
-  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBeUndefined();
-  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBeNull();
+    // Back to system → override cleared.
+    await page.click('[data-theme-opt="system"]');
+    expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBeUndefined();
+    expect(await page.evaluate(() => localStorage.getItem('theme'))).toBeNull();
 
-  await page.close();
-});
+    await page.close();
+  });
+}
 
 test('the theme group and the menu button carry accessible names', async () => {
   const page = await browser.newPage();

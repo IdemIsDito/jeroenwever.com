@@ -25,7 +25,7 @@ afterAll(async () => {
   server.stop(true);
 }, 30_000);
 
-for (const path of ['/', '/nl/'] as const) {
+for (const path of ['/', '/nl/', '/404.html'] as const) {
   test(`${path} has no horizontal overflow at 360px`, async () => {
     const page = await browser.newPage({ viewport: { width: 360, height: 740 } });
     await page.goto(origin + path);
@@ -33,23 +33,6 @@ for (const path of ['/', '/nl/'] as const) {
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
     expect(overflow).toBe(0);
-    await page.close();
-  });
-
-  /* The bar is in flow and transparent, matching sugarrush.dev — it scrolls
-     away rather than sticking, so the band runs unbroken behind the page. */
-  test(`${path} topbar scrolls with the page at 360px`, async () => {
-    const page = await browser.newPage({ viewport: { width: 360, height: 740 } });
-    await page.goto(origin + path);
-    const bar = page.locator('.topbar');
-    expect(await bar.evaluate((el) => getComputedStyle(el).position)).toBe('static');
-    expect(await bar.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
-      'rgba(0, 0, 0, 0)',
-    );
-
-    await page.evaluate(() => window.scrollTo(0, 1500));
-    const top = await bar.evaluate((el) => el.getBoundingClientRect().top);
-    expect(top).toBeLessThan(0);
     await page.close();
   });
 
@@ -65,6 +48,37 @@ for (const path of ['/', '/nl/'] as const) {
     });
     expect(width).toBeLessThanOrEqual(max + 1);
     expect(width).toBeLessThan(1400);
+    await page.close();
+  });
+}
+
+/* The 404 holds the same bar at the narrowest width the site supports. */
+test('/404.html has no horizontal overflow at 320px', async () => {
+  const page = await browser.newPage({ viewport: { width: 320, height: 640 } });
+  await page.goto(`${origin}/404.html`);
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBe(0);
+  await page.close();
+});
+
+// The 404 is one screen tall, so only the resume pages can scroll the bar away.
+for (const path of ['/', '/nl/'] as const) {
+  /* The bar is in flow and transparent, matching sugarrush.dev — it scrolls
+     away rather than sticking, so the band runs unbroken behind the page. */
+  test(`${path} topbar scrolls with the page at 360px`, async () => {
+    const page = await browser.newPage({ viewport: { width: 360, height: 740 } });
+    await page.goto(origin + path);
+    const bar = page.locator('.topbar');
+    expect(await bar.evaluate((el) => getComputedStyle(el).position)).toBe('static');
+    expect(await bar.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(
+      'rgba(0, 0, 0, 0)',
+    );
+
+    await page.evaluate(() => window.scrollTo(0, 1500));
+    const top = await bar.evaluate((el) => el.getBoundingClientRect().top);
+    expect(top).toBeLessThan(0);
     await page.close();
   });
 }

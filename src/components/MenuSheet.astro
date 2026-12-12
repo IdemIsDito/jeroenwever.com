@@ -12,9 +12,11 @@ interface Props {
   locale: Locale;
   lead: string;
   accent: string;
+  /** A page with no locale of its own (the 404): no language is marked current. */
+  localeless?: boolean;
 }
 
-const { locale, lead, accent } = Astro.props;
+const { locale, lead, accent, localeless = false } = Astro.props;
 const t = useTranslations(locale);
 ---
 
@@ -47,7 +49,7 @@ const t = useTranslations(locale);
               href={localePath(l)}
               hreflang={l}
               lang={l}
-              aria-current={l === locale ? 'true' : undefined}
+              aria-current={l === locale && !localeless ? 'true' : undefined}
             >
               {t(`locale.${l}` as 'locale.en')}
             </a>
