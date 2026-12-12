@@ -27,7 +27,7 @@ export const GET: APIRoute = ({ site }) => {
     '',
     ...resume.experience.map(
       (job) =>
-        `- ${job.role} at ${job.company} (${job.start} – ${job.end ?? 'present'}): ${job.summary}`
+        `- ${job.role} at ${job.company} (${job.start} – ${job.end ?? 'present'}): ${job.summary}`,
     ),
     '',
     '## Contact',
@@ -37,7 +37,7 @@ export const GET: APIRoute = ({ site }) => {
     `- GitHub: ${basics.github}`,
   ];
 
-  return new Response(lines.join('\n') + '\n', {
+  return new Response(`${lines.join('\n')}\n`, {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
   });
 };

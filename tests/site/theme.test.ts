@@ -1,4 +1,4 @@
-import { test, expect, afterAll } from 'bun:test';
+import { afterAll, expect, test } from 'bun:test';
 import { chromium } from 'playwright';
 import { serveDist } from '../../scripts/serve-dist';
 
@@ -27,7 +27,7 @@ afterAll(async () => {
 
 test('theme pills apply, persist and clear overrides', async () => {
   const page = await browser.newPage();
-  await page.goto(origin + '/');
+  await page.goto(`${origin}/`);
 
   // Theme never sits in the header bar — it lives in the sheet.
   expect(await page.locator('#theme-select').count()).toBe(0);
@@ -62,7 +62,7 @@ test('theme pills apply, persist and clear overrides', async () => {
 
 test('the theme group and the menu button carry accessible names', async () => {
   const page = await browser.newPage();
-  await page.goto(origin + '/');
+  await page.goto(`${origin}/`);
 
   expect(await page.getByRole('button', { name: 'Menu' }).count()).toBe(1);
   await page.click('[data-menu-open]');

@@ -1,13 +1,13 @@
 ---
-import Base from '../layouts/Base.astro';
-import Header from './Header.astro';
-import Footer from './Footer.astro';
-import Section from './Section.astro';
-import ExperienceItem from './ExperienceItem.astro';
-import SkillsList from './SkillsList.astro';
-import Rich from './Rich.astro';
 import { getResume } from '../content';
-import { useTranslations, type Locale } from '../i18n';
+import { type Locale, useTranslations } from '../i18n';
+import Base from '../layouts/Base.astro';
+import ExperienceItem from './ExperienceItem.astro';
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+import Rich from './Rich.astro';
+import Section from './Section.astro';
+import SkillsList from './SkillsList.astro';
 
 interface Props {
   locale: Locale;

@@ -1,7 +1,7 @@
-import { describe, test, expect } from 'bun:test';
+import { describe, expect, test } from 'bun:test';
+import { altLocale, localePath, useTranslations } from '../../src/i18n';
 import en from '../../src/i18n/en';
 import nl from '../../src/i18n/nl';
-import { useTranslations, altLocale, localePath } from '../../src/i18n';
 
 describe('i18n', () => {
   test('en and nl dictionaries have identical keys', () => {

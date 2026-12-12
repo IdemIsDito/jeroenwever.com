@@ -1,6 +1,6 @@
-import { describe, test, expect } from 'bun:test';
-import { resumeSchema } from '../../src/content/schema';
+import { describe, expect, test } from 'bun:test';
 import { getResume } from '../../src/content';
+import { resumeSchema } from '../../src/content/schema';
 
 describe('resume content', () => {
   test('both locale files satisfy the schema', () => {
@@ -19,13 +19,13 @@ describe('resume content', () => {
       resumeSchema.safeParse({
         ...valid,
         basics: { ...valid.basics, email: 'not-an-email' },
-      }).success
+      }).success,
     ).toBe(false);
     expect(
       resumeSchema.safeParse({
         ...valid,
         experience: [{ ...valid.experience[0], start: 'March 2022' }],
-      }).success
+      }).success,
     ).toBe(false);
   });
 

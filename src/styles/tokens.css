@@ -59,8 +59,8 @@
   --color-status: light-dark(oklch(0.52 0.08 320), oklch(0.88 0.13 85));
 
   /* ── Type ───────────────────────────────────────────────────────────── */
-  --font-sans: 'Space Grotesk Variable', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial,
-    sans-serif;
+  --font-sans:
+    'Space Grotesk Variable', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --text-kicker: 0.75rem;
