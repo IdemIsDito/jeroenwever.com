@@ -46,23 +46,25 @@ function gated(violations: Violation[]) {
 }
 
 // The sheet holds the only theme, language and section controls, so it has to pass too.
-for (const colorScheme of ['light', 'dark'] as const) {
-  test(`the open menu sheet has zero WCAG 2.2 AA violations (${colorScheme})`, async () => {
-    const context = await browser.newContext({ colorScheme });
-    const page = await context.newPage();
-    await page.goto(`${origin}/`);
-    await page.click('[data-menu-open]');
+for (const path of ['/', '/404.html'] as const) {
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`the open menu sheet on ${path} has zero WCAG 2.2 AA violations (${colorScheme})`, async () => {
+      const context = await browser.newContext({ colorScheme });
+      const page = await context.newPage();
+      await page.goto(origin + path);
+      await page.click('[data-menu-open]');
 
-    const results = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
-      .analyze();
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .analyze();
 
-    expect(gated(results.violations)).toEqual([]);
-    await context.close();
-  });
+      expect(gated(results.violations)).toEqual([]);
+      await context.close();
+    });
+  }
 }
 
-for (const path of ['/', '/nl/'] as const) {
+for (const path of ['/', '/nl/', '/404.html'] as const) {
   for (const colorScheme of ['light', 'dark'] as const) {
     test(`${path} (${colorScheme}) has zero WCAG 2.2 AA violations`, async () => {
       const context = await browser.newContext({ colorScheme });
@@ -80,7 +82,7 @@ for (const path of ['/', '/nl/'] as const) {
   }
 }
 
-for (const path of ['/', '/nl/'] as const) {
+for (const path of ['/', '/nl/', '/404.html'] as const) {
   test(`CTA links resolve to real targets (${path})`, async () => {
     const page = await browser.newPage();
     await page.goto(origin + path);

@@ -1,31 +1,56 @@
 ---
+/*
+ * One dist/404.html answers every unknown path in both languages (the Worker
+ * cannot tell which locale was meant), so the page is English with the Dutch
+ * line and home link marked up in lang="nl", inside the same header, menu and
+ * footer as the resume pages.
+ */
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { getResume } from '../content';
 import Base from '../layouts/Base.astro';
 
 const title = '404 · Jeroen Wever';
+const { basics } = getResume('en');
 ---
 
 <Base locale="en" title={title} description="Page not found">
   <meta slot="head" name="robots" content="noindex" />
-  <main id="main" class="shell">
-    <p class="code">
-      <span aria-hidden="true">4<span class="zero"></span>4</span>
-      <span class="visually-hidden">404</span>
-    </p>
-    <h1>This page melted.</h1>
-    <p>
-      The page you're looking for doesn't exist (anymore).
-      <span lang="nl">Deze pagina bestaat niet (meer).</span>
-    </p>
-    <p class="links">
-      <a href="/">Back to the resume</a>
-      <span aria-hidden="true">·</span>
-      <a href="/nl/" hreflang="nl" lang="nl">Naar het Nederlandse cv</a>
-    </p>
-  </main>
+  <div class="page">
+    <Header locale="en" basics={basics} sections={[]} localeless />
+    <main id="main" class="shell">
+      <p class="code">
+        <span aria-hidden="true">4<span class="zero"></span>4</span>
+        <span class="visually-hidden">404</span>
+      </p>
+      <h1>This page melted.</h1>
+      <p>
+        The page you're looking for doesn't exist (anymore).
+        <span lang="nl">Deze pagina bestaat niet (meer).</span>
+      </p>
+      <p class="links">
+        <a href="/">Back to the resume</a>
+        <span aria-hidden="true">·</span>
+        <a href="/nl/" hreflang="nl" lang="nl">Naar het Nederlandse cv</a>
+      </p>
+    </main>
+    <Footer locale="en" basics={basics} />
+  </div>
 </Base>
 
 <style>
+  /* One screen: header, centred content, footer at the bottom. */
+  .page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+
   main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     padding: var(--space-6) var(--page-pad);
   }
 
@@ -55,5 +80,4 @@ const title = '404 · Jeroen Wever';
     margin-top: var(--space-3);
     color: var(--color-muted);
   }
-
 </style>
